@@ -48,7 +48,7 @@ public class SecurityConfig {
                         .requestMatchers("/averias/**").hasAnyRole(
                                 "ADMINISTRADOR", "COMERCIAL", "CONSULTA")
                         .requestMatchers("/categorias/**").hasAnyRole(
-                                "ADMINISTRADOR", "ALMACEN", "CONSULTA")
+                                "ADMINISTRADOR", "TECNICO", "CONSULTA")
                         .requestMatchers("/admin/**").hasRole("ADMINISTRADOR")
                         .anyRequest().authenticated()
                 )

@@ -20,6 +20,6 @@ public class Permiso {
     private String descripcion;
 
     @Column(length = 40)
-    private String modulo; // PACIENTES, CITAS, TRATAMIENTOS
+    private String modulo; // CATEGORIAS, CLIENTES, AVERIAS, USUARIOS_Y_ROLES,
 }
 
