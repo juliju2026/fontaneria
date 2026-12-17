@@ -1,5 +1,7 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      lang="es">
 <head>
     <meta charset="UTF-8">
     <title>Listado de Averías - ERP Fontanería</title>
@@ -17,7 +19,9 @@
         <div>
             <a th:href="@{/}" class="btn btn-outline-dark me-2">Inicio</a>
             <a th:href="@{/categorias}" class="btn btn-outline-dark me-2">Categorías</a>
-            <a th:href="@{/averias/nueva}" class="btn btn-success">+ Nueva Avería</a>
+            <a th:href="@{/averias/nueva}"
+               sec:authorize="hasAuthority('AVERIAS_EDITAR')"
+               class="btn btn-success">+ Nueva Avería</a>
         </div>
     </div>
 
@@ -52,8 +56,12 @@
                         <span class="badge bg-info text-dark" th:text="${averia.estadoPago}">PENDIENTE</span>
                     </td>
                     <td class="text-center">
-                        <a th:href="@{/averias/editar/{id}(id=${averia.id})}" class="btn btn-warning btn-sm me-1">Editar</a>
-                        <a th:href="@{/averias/eliminar/{id}(id=${averia.id})}" class="btn btn-danger btn-sm"
+                        <a th:href="@{/averias/editar/{id}(id=${averia.id})}"
+                           sec:authorize="hasAuthority('AVERIAS_EDITAR')"
+                           class="btn btn-warning btn-sm me-1">Editar</a>
+                        <a th:href="@{/averias/eliminar/{id}(id=${averia.id})}"
+                           sec:authorize="hasAuthority('AVERIAS_EDITAR')"
+                           class="btn btn-danger btn-sm"
                            onclick="return confirm('¿Estás seguro de eliminar esta avería?');">Eliminar</a>
                     </td>
                 </tr>

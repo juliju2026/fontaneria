@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.w3.org/1999/xhtml" lang="es">
 <head>
     <meta charset="UTF-8">
     <title>Histórico de Averías - Fontanería ERP</title>
@@ -18,7 +18,9 @@
             </p>
         </div>
         <div>
-            <a th:href="@{/averias/nueva(clienteId=${cliente.id})}" class="btn btn-primary me-2">+ Nueva Avería</a>
+            <a th:href="@{/averias/nueva(clienteId=${cliente.id})}"
+               sec:authorize="hasAuthority('CLIENTES_EDITAR')"
+               class="btn btn-primary me-2">+ Nueva Avería</a>
             <a th:href="@{/clientes}" class="btn btn-secondary">Volver a Clientes</a>
         </div>
     </div>
@@ -49,6 +51,7 @@
                     </td>
                     <td class="text-center">
                         <a th:href="@{/averias/editar/{id}(id=${averia.id})}"
+                           sec:authorize="hasAuthority('CLIENTES_EDITAR')"
                            class="btn btn-warning btn-sm">Editar</a>
                     </td>
                 </tr>

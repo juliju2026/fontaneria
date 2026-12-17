@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security" lang="es">
 <head>
     <meta charset="UTF-8">
     <title>Gestión de Clientes - Fontanería ERP</title>
@@ -13,13 +13,15 @@
 <div class="container mt-5">
     <div class="d-flex justify-content-between align-items-center mb-4">
         <h2>Listado de Clientes (CRM)</h2>
-        <a th:href="@{/clientes/nuevo}" class="btn btn-primary">+ Nuevo Cliente</a>
+        <a th:href="@{/clientes/nuevo}"
+           sec:authorize="hasAuthority('CLIENTES_EDITAR')"
+           class="btn btn-primary">+ Nuevo Cliente</a>
     </div>
 
     <!-- Formulario de Búsqueda -->
     <form th:action="@{/clientes}" method="get" class="input-group mb-3">
         <input type="text" name="filtro" class="form-control" placeholder="Buscar por nombre completo..." th:value="${filtro}"
-        aria-label="Buscar clientes por nombre completo">
+               aria-label="Buscar clientes por nombre completo">
         <button class="btn btn-outline-secondary" type="submit">Buscar</button>
         <a th:href="@{/clientes}" class="btn btn-outline-danger">Limpiar</a>
     </form>
@@ -54,11 +56,13 @@
                         <div class="d-flex flex-column gap-1">
                             <!-- Botón Editar -->
                             <a th:href="@{/clientes/editar/{id}(id=${cliente.id})}"
+                               sec:authorize="hasAuthority('CLIENTES_EDITAR')"
                                class="btn btn-warning btn-sm w-100">Editar</a>
 
                             <!-- Botón Eliminar (si no tiene histórico) -->
                             <a th:if="${#lists.isEmpty(cliente.averias)}"
                                th:href="@{/clientes/eliminar/{id}(id=${cliente.id})}"
+                               sec:authorize="hasAuthority('CLIENTES_EDITAR')"
                                class="btn btn-danger btn-sm w-100"
                                onclick="return confirm('¿Estás seguro de eliminar este cliente?');">Eliminar</a>
 
@@ -66,8 +70,6 @@
                             <a th:if="${not #lists.isEmpty(cliente.averias)}"
                                th:href="@{/clientes/{id}/averias(id=${cliente.id})}"
                                class="btn btn-info btn-sm w-100 text-white">Ver histórico</a>
-                        </div>
-                    </td>
                         </div>
                     </td>
                 </tr>

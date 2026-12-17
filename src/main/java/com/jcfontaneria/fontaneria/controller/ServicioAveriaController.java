@@ -7,6 +7,7 @@ import com.jcfontaneria.fontaneria.service.ClienteService;
 import com.jcfontaneria.fontaneria.service.ServicioAveriaService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -32,6 +33,7 @@ public class ServicioAveriaController {
     }
 
     @GetMapping("/nueva")
+    @PreAuthorize("hasAuthority('AVERIAS_EDITAR')")
     public String mostrarFormularioNuevaAveria(@RequestParam(required = false) Long clienteId, Model model){
         ServicioAveria averia = new ServicioAveria();
 
@@ -50,6 +52,7 @@ public class ServicioAveriaController {
     }
 
     @PostMapping("/guardar")
+    @PreAuthorize("hasAuthority('AVERIAS_EDITAR')")
     public String guardarAveria(@Valid @ModelAttribute("servicioAveria") ServicioAveria averia, BindingResult result, Model model) {
         if (result.hasErrors()) {
             model.addAttribute("clientes", clienteService.listarClientes(null));
@@ -61,6 +64,7 @@ public class ServicioAveriaController {
     }
 
     @GetMapping("/editar/{id}")
+    @PreAuthorize("hasAuthority('AVERIAS_EDITAR')")
     public String mostrarFormularioEditar(@PathVariable Long id, Model model) {
         ServicioAveria averia = averiaService.buscarPorId(id)
                 .orElseThrow(() -> new IllegalArgumentException("ID de avería no válido: " + id));
@@ -71,6 +75,7 @@ public class ServicioAveriaController {
     }
 
     @GetMapping("/eliminar/{id}")
+    @PreAuthorize("hasAuthority('AVERIAS_EDITAR')")
     public String eliminarAveria(@PathVariable Long id) {
         averiaService.eliminarAveria(id);
         return "redirect:/averias";

@@ -37,7 +37,7 @@
                         </p>
                     </div>
                     <div class="mt-4">
-                        <a sec:authorize="hasAuthority('CLIENTES_EDITAR')" th:href="@{/clientes}" class="btn btn-primary w-100 py-2">Ir a Clientes</a>
+                        <a sec:authorize="hasAuthority('CLIENTES_VER')" th:href="@{/clientes}" class="btn btn-primary w-100 py-2">Ir a Clientes</a>
                     </div>
                 </div>
             </div>
@@ -54,7 +54,7 @@
                         </p>
                     </div>
                     <div class="mt-4">
-                        <a sec:authorize="hasAuthority('AVERIAS_EDITAR')" th:href="@{/averias}" class="btn btn-success w-100 py-2">Ir a Averías</a>
+                        <a sec:authorize="hasAuthority('AVERIAS_VER')" th:href="@{/averias}" class="btn btn-success w-100 py-2">Ir a Averías</a>
                     </div>
                 </div>
             </div>

@@ -1,5 +1,7 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      lang="es">
 <head>
     <meta charset="UTF-8">
     <title>Listado de Categorías - ERP Fontanería</title>
@@ -17,7 +19,9 @@
 
         <div>
             <a th:href="@{/}" class="btn btn-outline-dark me-2">Inicio</a>
-            <a th:href="@{/categorias/nueva}" class="btn btn-success">+ Nueva Categoría</a>
+            <a th:href="@{/categorias/nueva}"
+               sec:authorize="hasAuthority('CATEGORIAS_EDITAR')"
+               class="btn btn-success">+ Nueva Categoría</a>
         </div>
     </div>
 
@@ -56,8 +60,12 @@
                     <td class="fw-bold" th:text="${cat.nombre}">Fugas de agua</td>
                     <td th:text="${cat.descripcion}">Problemas en tuberías y grifería general</td>
                     <td class="text-center">
-                        <a th:href="@{/categorias/editar/{id}(id=${cat.id})}" class="btn btn-warning btn-sm me-1">Editar</a>
-                        <a th:href="@{/categorias/eliminar/{id}(id=${cat.id})}" class="btn btn-danger btn-sm"
+                        <a th:href="@{/categorias/editar/{id}(id=${cat.id})}"
+                           sec:authorize="hasAuthority('CATEGORIAS_EDITAR')"
+                           class="btn btn-warning btn-sm me-1">Editar</a>
+                        <a th:href="@{/categorias/eliminar/{id}(id=${cat.id})}"
+                           sec:authorize="hasAuthority('CATEGORIAS_EDITAR')"
+                           class="btn btn-danger btn-sm"
                            onclick="return confirm('¿Estás seguro de eliminar esta categoría?');">Eliminar</a>
                     </td>
                 </tr>

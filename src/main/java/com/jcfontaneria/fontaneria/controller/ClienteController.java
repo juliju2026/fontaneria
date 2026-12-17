@@ -6,6 +6,7 @@ import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.ResponseBody;
@@ -36,6 +37,7 @@ public class ClienteController {
 
     // Mostrar formulario para registrar un nuevo cliente
     @GetMapping("/nuevo")
+    @PreAuthorize("hasAuthority('CLIENTES_EDITAR')")
     public String mostrarFormularioNuevo(Model model) {
         model.addAttribute("cliente", new Cliente());
         return "clientes/form-cliente"; // Apunta a la vista HTML en templates/clientes/form-cliente.html
@@ -51,6 +53,7 @@ public class ClienteController {
 
     // Guardar el cliente (con validación de Jakarta Bean Validation)
     @PostMapping("/guardar")
+    @PreAuthorize("hasAuthority('CLIENTES_EDITAR')")
     public String guardarCliente(@Valid @ModelAttribute("cliente") Cliente cliente, BindingResult result) {
 
         // Buscar si ya existe un cliente con ese NIF en la base de datos
@@ -76,6 +79,7 @@ public class ClienteController {
 
     // Mostrar formulario precargado para editar un cliente existente
     @GetMapping("/editar/{id}")
+    @PreAuthorize("hasAuthority('CLIENTES_EDITAR')")
     public String mostrarFormularioEditar(@PathVariable Long id, Model model) {
         Cliente cliente = clienteService.buscarPorId(id)
                 .orElseThrow(() -> new IllegalArgumentException("ID de cliente no válido: " + id));
@@ -86,6 +90,7 @@ public class ClienteController {
 
     // Eliminar un cliente por su ID verifica que no tenga averias asociadas, de lo contrario no deja borrarlo
     @GetMapping("/eliminar/{id}")
+    @PreAuthorize("hasAuthority('CLIENTES_EDITAR')")
     public String eliminarCliente(@PathVariable Long id, RedirectAttributes redirectAttributes) {
         try {
             clienteService.eliminarCliente(id);

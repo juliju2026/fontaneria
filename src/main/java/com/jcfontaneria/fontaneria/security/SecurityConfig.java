@@ -44,11 +44,10 @@ public class SecurityConfig {
                         .requestMatchers("/login", "/css/**", "/js/**", "/images/**").permitAll()
                         .requestMatchers("/usuarios/**").hasRole("ADMINISTRADOR")
                         .requestMatchers("/clientes/**").hasAnyRole(
-                                "ADMINISTRADOR", "COMERCIAL", "CONSULTA")
-                        .requestMatchers("/averias/**").hasAnyRole(
-                                "ADMINISTRADOR", "COMERCIAL", "CONSULTA")
+                                "ADMINISTRADOR", "COMERCIAL", "CONSULTA", "TECNICO")
+
                         .requestMatchers("/categorias/**").hasAnyRole(
-                                "ADMINISTRADOR", "TECNICO", "CONSULTA")
+                                "ADMINISTRADOR", "TECNICO", "CONSULTA", "COMERCIAL")
                         .requestMatchers("/admin/**").hasRole("ADMINISTRADOR")
                         .anyRequest().authenticated()
                 )
